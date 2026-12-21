@@ -7,7 +7,12 @@ use tauri::Emitter;
 
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 const GITHUB_RELEASES_API: &str = "https://api.github.com/repos/yaojl1991/lite-apps/releases?per_page=100";
-const TAG_PREFIX: &str = "mc-v";
+/// 过渡期同时识别新旧标签前缀，优先新前缀。
+const TAG_PREFIXES: [&str; 2] = ["postbox-v", "mc-v"];
+
+fn tag_version(tag: &str) -> Option<&str> {
+    TAG_PREFIXES.iter().find_map(|prefix| tag.strip_prefix(prefix))
+}
 const ASSET_PREFIX: &str = "mail-client-";
 
 #[derive(Debug, Clone, Deserialize)]
@@ -97,8 +102,13 @@ pub async fn check_for_update(proxy: Option<&ProxyConfig>) -> Result<UpdateInfo,
 
     let matched = releases
         .into_iter()
-        .filter(|r| !r.draft && !r.prerelease && r.tag_name.starts_with(TAG_PREFIX))
-        .max_by_key(|r| parse_semver(r.tag_name.trim_start_matches(TAG_PREFIX)));
+        .filter(|r| !r.draft && !r.prerelease && tag_version(&r.tag_name).is_some())
+        .max_by_key(|r| {
+            (
+                parse_semver(tag_version(&r.tag_name).unwrap_or("")),
+                r.tag_name.starts_with(TAG_PREFIXES[0]),
+            )
+        });
 
     let Some(rel) = matched else {
         return Ok(UpdateInfo {
@@ -113,7 +123,7 @@ pub async fn check_for_update(proxy: Option<&ProxyConfig>) -> Result<UpdateInfo,
         });
     };
 
-    let latest = rel.tag_name.trim_start_matches(TAG_PREFIX).to_string();
+    let latest = tag_version(&rel.tag_name).unwrap_or("").to_string();
     let has_update = parse_semver(&latest) > parse_semver(CURRENT_VERSION);
     let published_at = rel
         .published_at

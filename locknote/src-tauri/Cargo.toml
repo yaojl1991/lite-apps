@@ -1,6 +1,6 @@
 [package]
 name = "file-manager"
-version = "0.0.11"
+version = "0.0.12"
 description = "秘记：左目录树、右整文件内容，本地 txt 配置/域名/账号密码统一管理"
 edition = "2021"
 

@@ -1,6 +1,6 @@
 [package]
 name = "clipbox"
-version = "0.0.3"
+version = "0.0.4"
 description = "简贴：轻量剪贴板管理器，监听文本与图片历史，快捷键一键呼出（Windows / macOS）"
 edition = "2021"
 

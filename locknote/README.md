@@ -7,7 +7,7 @@
 [![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)
 [![Tauri](https://img.shields.io/badge/构建-Tauri-orange)](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)
 
-👉 **[下载最新版 fm-v0.0.11](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)**：Windows 版选 `LockNote.exe`（不要选旧名 `file-manager.exe`），免安装双击运行，首次打开若被 Windows 拦截，点「更多信息 → 仍要运行」；macOS 版选 `LockNote-macOS.zip`，解压后把 `LockNote.app` 拖到「应用程序」，首次打开请**右键点图标 →「打开」**，若仍被拦截，到「系统设置 → 隐私与安全性」点「仍要打开」。
+👉 **[下载最新版 fm-v0.0.11](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)**：Windows 版为 `LockNote.exe`，免安装双击运行，首次打开若被 Windows 拦截，点「更多信息 → 仍要运行」；macOS 版选 `LockNote-macOS.zip`，解压后把 `LockNote.app` 拖到「应用程序」，首次打开请**右键点图标 →「打开」**，若仍被拦截，到「系统设置 → 隐私与安全性」点「仍要打开」。
 
 **系统要求**：Windows / macOS（Intel 与 Apple 芯片通用包）。Windows 版基于系统 WebView2 运行时运行。
 

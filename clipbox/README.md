@@ -2,11 +2,11 @@
 
 **刚复制的东西转头就找不到了？简贴在后台安安静静记下你的剪贴板历史，快捷键一呼就出，点一下复制回去，数据只存本机。**
 
-[![最新版 cb-v0.0.3](https://img.shields.io/badge/最新版-cb--v0.0.3-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/cb-v0.0.3)
-[![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/cb-v0.0.3)
-[![Tauri](https://img.shields.io/badge/构建-Tauri-orange)](https://github.com/yaojl1991/lite-apps/releases/tag/cb-v0.0.3)
+[![最新版 clipbox-v0.0.4](https://img.shields.io/badge/最新版-clipbox--v0.0.4-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/clipbox-v0.0.4)
+[![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/clipbox-v0.0.4)
+[![Tauri](https://img.shields.io/badge/构建-Tauri-orange)](https://github.com/yaojl1991/lite-apps/releases/tag/clipbox-v0.0.4)
 
-👉 **[下载最新版 cb-v0.0.3](https://github.com/yaojl1991/lite-apps/releases/tag/cb-v0.0.3)**：Windows 版 `ClipBox.exe` 免安装双击运行（首次被拦截点「更多信息 → 仍要运行」）；macOS 版 `ClipBox-macOS.zip` 解压后把 ClipBox.app 拖到「应用程序」，首次打开请**右键点图标 →「打开」**，若仍被拦截，到「系统设置 → 隐私与安全性」点「仍要打开」。
+👉 **[下载最新版 clipbox-v0.0.4](https://github.com/yaojl1991/lite-apps/releases/tag/clipbox-v0.0.4)**：Windows 版 `ClipBox.exe` 免安装双击运行（首次被拦截点「更多信息 → 仍要运行」）；macOS 版 `ClipBox-macOS.zip` 解压后把 ClipBox.app 拖到「应用程序」，首次打开请**右键点图标 →「打开」**，若仍被拦截，到「系统设置 → 隐私与安全性」点「仍要打开」。
 
 **系统要求**：Windows / macOS（Intel 与 Apple 芯片通用包）。Windows 版基于系统 WebView2 运行时运行。
 

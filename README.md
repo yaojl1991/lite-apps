@@ -55,5 +55,5 @@
 
 - 三个应用均为免安装单文件程序。秘记与简贴支持 Windows / macOS，轻邮支持 Windows。数据不上传到作者的服务器；轻邮仅与你配置的邮箱服务商通信。
 - 数据位置：秘记默认在 `%APPDATA%\LockNote\`（macOS 在 `~/Library/Application Support/com.file.manager/`，也可开启便携模式随程序保存）；轻邮在 `%APPDATA%\PostBox\`；简贴在 `%APPDATA%\ClipboardManager\`。程序是单文件，数据目录与程序分开，换电脑时按各应用说明迁移数据目录即可。
-- Release 按应用分开打 tag：秘记为 `fm-v*`，轻邮为 `mc-v*`，简贴为 `cb-v*`，下载时认准对应应用的最新版。秘记 Windows 版为 `LockNote.exe`。
+- Release 按应用分开打 tag：秘记为 `locknote-v*`（旧版为 `fm-v*`），轻邮为 `postbox-v*`（旧版为 `mc-v*`），简贴为 `clipbox-v*`（旧版为 `cb-v*`），下载时认准对应应用的最新版。秘记 Windows 版为 `LockNote.exe`。
 - 三个应用都支持应用内检查并下载更新，装好后不用再回来手动下载。

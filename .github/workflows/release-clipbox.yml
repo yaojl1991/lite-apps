@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - "cb-v*"
+      - "clipbox-v*"
   workflow_dispatch:
 
 permissions:
@@ -47,20 +48,20 @@ jobs:
           path: clipbox/src-tauri/dist/*.exe
 
       - name: Generate release notes
-        if: startsWith(github.ref, 'refs/tags/cb-v')
+        if: startsWith(github.ref, 'refs/tags/cb-v') || startsWith(github.ref, 'refs/tags/clipbox-v')
         shell: pwsh
         run: |
           $tag = $env:GITHUB_REF_NAME
           $notes = (git tag -l --format='%(contents)' $tag | Out-String).Trim()
           if (-not $notes) {
-            $prev = (git tag --sort=-creatordate --list 'cb-v*' | Where-Object { $_ -ne $tag } | Select-Object -First 1)
+            $prev = (git tag --sort=-creatordate --list 'cb-v*' 'clipbox-v*' | Where-Object { $_ -ne $tag } | Select-Object -First 1)
             if ($prev) { $notes = (git log "$prev..$tag" --pretty=format:"- %s" | Out-String).Trim() }
             else { $notes = (git log -n 1 --pretty=format:"- %s" $tag | Out-String).Trim() }
           }
           Set-Content -Path "$env:RUNNER_TEMP/release-notes.md" -Value $notes -Encoding utf8
 
       - name: Publish to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/cb-v')
+        if: startsWith(github.ref, 'refs/tags/cb-v') || startsWith(github.ref, 'refs/tags/clipbox-v')
         uses: softprops/action-gh-release@v2
         with:
           files: clipbox/src-tauri/dist/ClipBox.exe
@@ -140,13 +141,13 @@ jobs:
           path: clipbox/src-tauri/dist/ClipBox-macOS.zip
 
       - name: Generate release notes
-        if: startsWith(github.ref, 'refs/tags/cb-v')
+        if: startsWith(github.ref, 'refs/tags/cb-v') || startsWith(github.ref, 'refs/tags/clipbox-v')
         shell: bash
         run: |
           TAG="${GITHUB_REF_NAME}"
           NOTES="$(git tag -l --format='%(contents)' "$TAG" | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
           if [ -z "$NOTES" ]; then
-            PREV="$(git tag --sort=-creatordate --list 'cb-v*' | grep -vxF "$TAG" | head -n 1 || true)"
+            PREV="$(git tag --sort=-creatordate --list 'cb-v*' 'clipbox-v*' | grep -vxF "$TAG" | head -n 1 || true)"
             if [ -n "$PREV" ]; then
               NOTES="$(git log "${PREV}..${TAG}" --pretty=format:'- %s')"
             else
@@ -156,7 +157,7 @@ jobs:
           printf '%s\n' "$NOTES" > "${RUNNER_TEMP}/release-notes.md"
 
       - name: Publish to GitHub Release
-        if: startsWith(github.ref, 'refs/tags/cb-v')
+        if: startsWith(github.ref, 'refs/tags/cb-v') || startsWith(github.ref, 'refs/tags/clipbox-v')
         uses: softprops/action-gh-release@v2
         with:
           files: clipbox/src-tauri/dist/ClipBox-macOS.zip

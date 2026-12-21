@@ -2,12 +2,12 @@
 
 **把散落一地的 txt 配置、域名、服务器信息和账号密码，收进一个离线、加密、随身带走的小匣子。**
 
-[![最新版 fm-v0.0.11](https://img.shields.io/badge/最新版-fm--v0.0.11-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)
+[![最新版 locknote-v0.0.12](https://img.shields.io/badge/最新版-locknote--v0.0.12-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/locknote-v0.0.12)
 [![Downloads](https://img.shields.io/github/downloads/yaojl1991/lite-apps/total?label=下载量)](https://github.com/yaojl1991/lite-apps/releases)
-[![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)
-[![Tauri](https://img.shields.io/badge/构建-Tauri-orange)](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)
+[![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/locknote-v0.0.12)
+[![Tauri](https://img.shields.io/badge/构建-Tauri-orange)](https://github.com/yaojl1991/lite-apps/releases/tag/locknote-v0.0.12)
 
-👉 **[下载最新版 fm-v0.0.11](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)**：Windows 版为 `LockNote.exe`，免安装双击运行，首次打开若被 Windows 拦截，点「更多信息 → 仍要运行」；macOS 版选 `LockNote-macOS.zip`，解压后把 `LockNote.app` 拖到「应用程序」，首次打开请**右键点图标 →「打开」**，若仍被拦截，到「系统设置 → 隐私与安全性」点「仍要打开」。
+👉 **[下载最新版 locknote-v0.0.12](https://github.com/yaojl1991/lite-apps/releases/tag/locknote-v0.0.12)**：Windows 版为 `LockNote.exe`，免安装双击运行，首次打开若被 Windows 拦截，点「更多信息 → 仍要运行」；macOS 版选 `LockNote-macOS.zip`，解压后把 `LockNote.app` 拖到「应用程序」，首次打开请**右键点图标 →「打开」**，若仍被拦截，到「系统设置 → 隐私与安全性」点「仍要打开」。
 
 **系统要求**：Windows / macOS（Intel 与 Apple 芯片通用包）。Windows 版基于系统 WebView2 运行时运行。
 

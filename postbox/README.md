@@ -2,11 +2,11 @@
 
 **把常用邮箱集中到一个轻量、安静、不折腾的桌面窗口里：多账号同时在线收发，本地加密保存凭据。**
 
-[![最新版 mc-v0.0.5](https://img.shields.io/badge/最新版-mc--v0.0.5-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/mc-v0.0.5)
-[![Platform](https://img.shields.io/badge/平台-Windows-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/mc-v0.0.5)
-[![Tauri](https://img.shields.io/badge/构建-Tauri-orange)](https://github.com/yaojl1991/lite-apps/releases/tag/mc-v0.0.5)
+[![最新版 postbox-v0.0.6](https://img.shields.io/badge/最新版-postbox--v0.0.6-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/postbox-v0.0.6)
+[![Platform](https://img.shields.io/badge/平台-Windows-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/postbox-v0.0.6)
+[![Tauri](https://img.shields.io/badge/构建-Tauri-orange)](https://github.com/yaojl1991/lite-apps/releases/tag/postbox-v0.0.6)
 
-👉 **[下载最新版 mc-v0.0.5（PostBox.exe）](https://github.com/yaojl1991/lite-apps/releases/tag/mc-v0.0.5)**（免安装，双击运行；首次打开若被 Windows 拦截，点「更多信息 → 仍要运行」）
+👉 **[下载最新版 postbox-v0.0.6（PostBox.exe）](https://github.com/yaojl1991/lite-apps/releases/tag/postbox-v0.0.6)**（免安装，双击运行；首次打开若被 Windows 拦截，点「更多信息 → 仍要运行」）
 
 **系统要求**：Windows。基于系统 WebView2 运行时运行。
 

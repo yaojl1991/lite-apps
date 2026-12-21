@@ -1,13 +1,15 @@
-# LockNote - 秘记
+# 秘记 LockNote
 
 **把散落一地的 txt 配置、域名、服务器信息和账号密码，收进一个离线、加密、随身带走的小匣子。**
 
-[![Latest Release](https://img.shields.io/github/v/release/yaojl1991/lite-apps?filter=fm-v*&label=最新版)](https://github.com/yaojl1991/lite-apps/releases/latest)
+[![最新版 fm-v0.0.11](https://img.shields.io/badge/最新版-fm--v0.0.11-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)
 [![Downloads](https://img.shields.io/github/downloads/yaojl1991/lite-apps/total?label=下载量)](https://github.com/yaojl1991/lite-apps/releases)
-![Platform](https://img.shields.io/badge/平台-Windows-blue)
-![Tauri](https://img.shields.io/badge/构建-Tauri-orange)
+[![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)
+[![Tauri](https://img.shields.io/badge/构建-Tauri-orange)](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)
 
-👉 **[点此下载最新版 LockNote.exe](https://github.com/yaojl1991/lite-apps/releases?q=fm-v)**（免安装，双击运行；首次打开若被 Windows 拦截，点「更多信息 → 仍要运行」）
+👉 **[下载最新版 fm-v0.0.11](https://github.com/yaojl1991/lite-apps/releases/tag/fm-v0.0.11)**：Windows 版选 `LockNote.exe`（不要选旧名 `file-manager.exe`），免安装双击运行，首次打开若被 Windows 拦截，点「更多信息 → 仍要运行」；macOS 版选 `LockNote-macOS.zip`，解压后把 `LockNote.app` 拖到「应用程序」，首次打开请**右键点图标 →「打开」**，若仍被拦截，到「系统设置 → 隐私与安全性」点「仍要打开」。
+
+**系统要求**：Windows / macOS（Intel 与 Apple 芯片通用包）。Windows 版基于系统 WebView2 运行时运行。
 
 ---
 
@@ -25,7 +27,7 @@
 
 你是不是也这样：桌面上一堆 `.txt`，一个记服务器、一个记域名、一个记各种账号密码，找的时候满屏翻，换电脑还要一个个拷。
 
-秘记就是为这个场景做的：**左侧目录树 + 右侧整文件内容**，点一下就切换查看，不用同时开一堆记事本窗口。数据全部存在本地、加密落盘，不联网、不注册、没有账号体系。
+秘记就是为这个场景做的：**左侧目录树 + 右侧整文件内容**，点一下就切换查看，不用同时开一堆记事本窗口。数据全部存在本地、加密落盘，不注册、没有账号体系；笔记数据不联网，仅检查更新时访问 GitHub。
 
 ## 功能一览
 
@@ -36,8 +38,9 @@
 - ✅ **待办事项**：左栏顶部独立待办区，添加、勾选、拖动排序、清除已完成
 - 💾 **便携模式**：数据随程序保存在同级目录，拷到 U 盘/网盘，任意电脑直接用
 - 🗑️ **回收站**：误删先进回收站，可一键恢复
-- 🌗 **深浅模式**、托盘常驻、自动检查更新、快捷键（`Ctrl+S` 保存、`Ctrl+E` 编辑、`Ctrl+N` 新建）
-- 📦 **轻量便携**：Tauri 构建，单文件 exe，免安装
+- 🌍 **中英文切换**：点击顶栏右上角 `ZH` / `EN` 按钮切换简体中文与 English，默认跟随系统语言
+- 🌗 **深浅模式**、托盘常驻、应用内检查并下载更新、快捷键（Windows：`Ctrl+S` 保存、`Ctrl+E` 编辑、`Ctrl+N` 新建、`Ctrl+F` 搜索；macOS 把 `Ctrl` 换成 `⌘`）
+- 📦 **轻量便携**：Tauri 构建，Windows 单文件 exe / macOS 通用包，免安装
 
 ## 适合谁
 
@@ -47,8 +50,9 @@
 
 ## 快速上手
 
-1. **直接运行**：双击 `LockNote.exe` 即可使用，无需安装。
-   - 首次打开若弹出 Windows 安全提示，点击 **「更多信息」→「仍要运行」** 即可。
+1. **直接运行**：Windows 双击 `LockNote.exe` 即可使用，无需安装；macOS 解压 `LockNote-macOS.zip` 后把 `LockNote.app` 拖到「应用程序」打开。
+   - Windows 首次打开若弹出安全提示，点击 **「更多信息」→「仍要运行」** 即可。
+   - macOS 首次打开请**右键点 `LockNote.app` 图标 →「打开」**；若仍被拦截，到「系统设置 → 隐私与安全性」点「仍要打开」。
 2. **初始数据**：首次打开会自动生成 5 条示例数据，可自由修改或删除。
 3. **关闭与托盘**：点击右上角 `×` 时，可选择 **「缩小到托盘」** 或 **「直接退出」**（支持勾选「记住我的选择」）。缩小到系统托盘后，点击托盘图标可随时恢复窗口。
 
@@ -76,7 +80,7 @@
 
 ### 4. 双重搜索
 - **全局搜索（顶栏）**：在顶部搜索框输入关键词，可同时检索所有**文件名与文件内容**，并高亮显示匹配项。
-- **当前文件内搜索（右栏右上角）**：常驻搜索框，随时输入即可在当前文件内查找并定位；支持快捷键 `Ctrl + F` 快速聚焦，按 `Esc` 或点击 `✕` 清空搜索词与高亮。
+- **当前文件内搜索（右栏右上角）**：常驻搜索框，随时输入即可在当前文件内查找并定位；支持快捷键 `Ctrl + F`（macOS：`⌘ + F`）快速聚焦，按 `Esc` 或点击 `✕` 清空搜索词与高亮。
 
 ### 5. 回收站（防误删）
 - 删除的文件或目录不会立即永久消失，而是先移入左侧底部的 **「回收站」**。
@@ -84,7 +88,8 @@
 
 ### 6. 个性化与工具
 - **深浅模式切换**：点击顶栏右上角主题按钮切换浅色/深色界面（自动记忆偏好）。
-- **检查更新**：点击顶栏版本号按钮可检查是否有新版本。
+- **中英文切换**：点击顶栏右上角 `ZH` / `EN` 按钮，在简体中文与 English 之间切换。
+- **检查更新**：点击顶栏版本号按钮，应用内检查并下载更新。
 
 ---
 
@@ -102,9 +107,9 @@
 ## 数据安全、备份与换电脑迁移
 
 ### 数据如何保存？
-- 默认保存在本机的 `%APPDATA%\LockNote\` 目录中（可点击顶栏 **「数据目录」** 按钮直接打开该文件夹；旧版 `FileManager` 目录数据会在首次启动时自动迁入）。
+- 默认保存在本机数据目录中：Windows 为 `%APPDATA%\LockNote\`（旧版 `FileManager` 目录数据会在首次启动时自动迁入），macOS 为 `~/Library/Application Support/com.file.manager/`。点击顶栏 **「数据目录」** 按钮可直接打开该文件夹。
 - **便携模式（随程序带走）**：点击右上角 **「设置」** → 在「常规设置」中勾选 **「便携模式（随程序保存在 LockNoteData）」**，程序会自动在 `LockNote.exe` 同级目录创建 `LockNoteData\` 文件夹并同步当前数据与密钥。之后只需把 `LockNote.exe` 和 `LockNoteData` 文件夹一起拷到 U 盘或网盘，即可在任意电脑直接运行；取消勾选则自动切回系统目录。
-- 本地落盘文件 `data.json` 采用 **AES-256-GCM + 同目录 `key.bin`** 加密存储，不绑定特定电脑硬件或 Windows 账户。
+- 本地落盘文件 `data.json` 采用 **AES-256-GCM + 同目录 `key.bin`** 加密存储，不绑定特定电脑硬件或系统账户。
 
 ### 导入与导出备份
 - **导入**：点击顶栏 **「导入」**，支持导入 `.txt`、`.md`、`.ini`、`.conf`、`.cfg`、`.json` 文本文件，以及本软件导出的备份文件（若为加密备份，会自动弹窗要求输入口令）。
@@ -115,7 +120,7 @@
 - **方式一：口令加密备份（推荐）**
   在旧电脑点击顶栏 **「导出」** 并设置备份口令 → 将备份文件拷到新电脑 → 在新电脑点击 **「导入」** 并输入相同口令即可完整恢复。
 - **方式二：直接复制数据目录**
-  点击旧电脑顶栏 **「数据目录」**，将文件夹内的 `data.json` 和 `key.bin` 一起复制到新电脑的 `%APPDATA%\LockNote\` 目录下即可直接打开使用。
+  点击旧电脑顶栏 **「数据目录」**，将文件夹内的 `data.json` 和 `key.bin` 一起复制到新电脑的数据目录（Windows：`%APPDATA%\LockNote\`；macOS：`~/Library/Application Support/com.file.manager/`）下即可直接打开使用。
 
 > **安全提示**：`data.json` 与 `key.bin` 须成对妥善保管，切勿连同明文备份或导出的 `.txt` 文件随意发送给他人。备份口令忘了无法恢复，请记牢。
 
@@ -124,7 +129,7 @@
 ## 常见问题
 
 **Q：数据会上传云端吗？**
-不会。秘记完全离线运行，没有账号、没有服务器，数据只在你自己的电脑（或便携目录）里。
+不会。秘记没有账号、没有作者服务器，笔记数据不联网，只在你自己的电脑（或便携目录）里；仅检查更新时访问 GitHub。
 
 **Q：为什么 Windows 提示不安全？**
 程序未做代码签名，首次运行点「更多信息 → 仍要运行」即可。源码就在本仓库，可自行审查。
@@ -133,7 +138,7 @@
 软件内没有找回入口。重要数据请提前导出加密备份并记牢备份口令。
 
 **Q：支持 Mac / Linux 吗？**
-目前只有 Windows 版。
+支持 Windows 与 macOS（Intel 与 Apple 芯片通用包）。macOS 下载 `LockNote-macOS.zip`，解压后把 `LockNote.app` 拖到「应用程序」打开；首次打开右键点图标 →「打开」，若仍被拦截，到「系统设置 → 隐私与安全性」点「仍要打开」。Linux 暂无。
 
 ---
 

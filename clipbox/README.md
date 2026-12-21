@@ -1,12 +1,14 @@
-# ClipBox - 简贴
+# 简贴 ClipBox
 
 **刚复制的东西转头就找不到了？简贴在后台安安静静记下你的剪贴板历史，快捷键一呼就出，点一下复制回去，数据只存本机。**
 
-![Version](https://img.shields.io/badge/版本-v0.0.1-blue)
-![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-blue)
-![Tauri](https://img.shields.io/badge/构建-Tauri-orange)
+[![最新版 cb-v0.0.3](https://img.shields.io/badge/最新版-cb--v0.0.3-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/cb-v0.0.3)
+[![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-blue)](https://github.com/yaojl1991/lite-apps/releases/tag/cb-v0.0.3)
+[![Tauri](https://img.shields.io/badge/构建-Tauri-orange)](https://github.com/yaojl1991/lite-apps/releases/tag/cb-v0.0.3)
 
-👉 **[前往 Releases 下载](https://github.com/yaojl1991/lite-apps/releases?q=cb-v)**：Windows 版 `ClipBox.exe` 免安装双击运行（首次被拦截点「更多信息 → 仍要运行」）；macOS 版 `ClipBox-macOS.zip` 解压后把 ClipBox.app 拖到「应用程序」，首次打开请**右键点图标 → 打开**（未签名应用的常规步骤）。
+👉 **[下载最新版 cb-v0.0.3](https://github.com/yaojl1991/lite-apps/releases/tag/cb-v0.0.3)**：Windows 版 `ClipBox.exe` 免安装双击运行（首次被拦截点「更多信息 → 仍要运行」）；macOS 版 `ClipBox-macOS.zip` 解压后把 ClipBox.app 拖到「应用程序」，首次打开请**右键点图标 →「打开」**，若仍被拦截，到「系统设置 → 隐私与安全性」点「仍要打开」。
+
+**系统要求**：Windows / macOS（Intel 与 Apple 芯片通用包）。Windows 版基于系统 WebView2 运行时运行。
 
 ---
 
@@ -26,22 +28,25 @@
 
 ## 功能一览
 
-- ⚡ **原生事件监听**：用 Windows 原生剪贴板事件（`WM_CLIPBOARDUPDATE`）实时记录文本与图片，零轮询空转；连续复制相同内容不重复记录，从简贴复制回去的内容也不会被重复收录
+- ⚡ **原生事件监听**：Windows 用原生剪贴板事件（`WM_CLIPBOARDUPDATE`）、macOS 用系统剪贴板变化计数，实时记录文本与图片，零轮询空转；连续复制相同内容不重复记录，从简贴复制回去的内容也不会被重复收录
 - 🖼️ **图片历史**：复制的图片同样进历史，列表里看缩略图，右键「查看图片」大图预览，还能在预览里直接复制 / 复制并粘贴（单张图片上限 4MB，超过不收录）
 - ⌨️ **全局快捷键呼出**：默认 `Alt+C` 显示 / 隐藏窗口；设置里可选 `Alt+V`、`Ctrl+Shift+V`、`Win+V`，或点「自定义」录制任意组合键，选完立即生效。快捷键被占用时会自动降级到 `Ctrl+Shift+V` 并在设置里说明原因
 - 🖱️ **点选复制 & 右键直贴**：左键点条目（或点右侧「复制」）只写回剪贴板、不自动粘贴；右键菜单支持 **复制并粘贴**（写回剪贴板、隐藏窗口并自动粘贴到原窗口）、**查看图片**、**复制**、**删除**
-- ➕ **手动添加常用内容**：顶栏「添加」弹窗里输入常用文字，或直接 `Ctrl+V` 粘贴图片、选择 / 拖入图片文件；手动添加的条目不参与历史上限淘汰，清空时也可选择保留
+- ➕ **手动添加常用内容并固定保留**：顶栏「添加」弹窗里输入常用文字，或直接 `Ctrl+V`（macOS：`⌘+V`）粘贴图片、选择 / 拖入图片文件；手动添加的条目固定保留，不参与历史上限淘汰，清空时也可选择保留
+- 🔄 **应用内检查并下载更新**：点击顶栏版本号即可检查新版本并下载更新，启动后也会自动检查
 - 🧹 **历史上限可调**：最多保留 100 / 300 / 500 / 1000 条（默认 500），超出自动清理最旧记录；顶栏「清空」可一键清掉全部或只清普通记录
 - 🌗 **深浅模式 + 托盘常驻**：右上角一键切换深浅模式并记住偏好；点 `×` 安静缩回系统托盘，后台继续记录，托盘图标或快捷键随时呼回
 - 🔒 **纯本地存储**：记录只保存在本机 `%APPDATA%\ClipboardManager`（`data.json`、`prefs.json` 与 `images/`），不联网、不上传任何数据
-- 📦 **轻量便携**：Tauri 构建，单文件 exe，免安装
+- 📦 **轻量便携**：Tauri 构建，Windows 单文件 exe / macOS 通用包，免安装
 
 ## 快速上手
 
-1. **直接运行**：双击 `ClipBox.exe` 即可使用，无需安装。首次打开若弹出 Windows 安全提示，点击 **「更多信息」→「仍要运行」**。
+1. **直接运行**：Windows 双击 `ClipBox.exe` 即可使用，无需安装，首次打开若弹出安全提示，点击 **「更多信息」→「仍要运行」**；macOS 解压 `ClipBox-macOS.zip` 后把 ClipBox.app 拖到「应用程序」，首次打开右键点图标 →「打开」。
 2. **正常复制就行**：在任何软件里复制文字或图片，简贴会在后台自动记下，不用打开它的窗口。
-3. **呼出与取回**：按 `Alt+C` 呼出窗口，左键点一条复制回剪贴板，再到目标位置 `Ctrl+V`；或右键条目选「复制并粘贴」，一步到位。
-4. **缩回托盘**：点右上角 `×` 窗口缩回系统托盘（不是退出），后台继续记录；托盘图标右键可退出。
+3. **呼出与取回**：按 `Alt+C` 呼出窗口，左键点一条复制回剪贴板，再到目标位置 `Ctrl+V`（macOS：`⌘+V`）；或右键条目选「复制并粘贴」，一步到位。
+4. **固定常用内容**：点顶栏「添加」，输入常用文字或粘贴 / 拖入图片，添加的条目固定保留，不会被历史上限淘汰，清空时也可选择保留。
+5. **缩回托盘**：点右上角 `×` 窗口缩回系统托盘（不是退出），后台继续记录；托盘图标右键可退出。
+6. **升级**：点击顶栏版本号，应用内检查并下载更新。
 
 ### 键盘操作
 
@@ -77,7 +82,7 @@ Windows 自带剪贴板历史默认占用 `Win+V`。在设置里选择 `Win+V` �
 
 ## 开发与构建
 
-- **Tauri（当前主包）**：进入 `src-tauri/` 运行 `cargo build --release`，生成单文件 `clipbox.exe`。
+- **Tauri（当前主包）**：进入 `src-tauri/` 运行 `cargo build --release`，生成单文件 `ClipBox.exe`。
 - **Electron 兼容测试**：在 `clipbox/` 下运行 `npm test` 执行离线冒烟测试（`node test/smoke.js`）。
 
 ## 反馈

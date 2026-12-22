@@ -4,6 +4,7 @@
 
 [![Platform](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-blue)](https://github.com/yaojl1991/lite-apps/releases)
 [![Tauri](https://img.shields.io/badge/构建-Tauri-orange)](https://github.com/yaojl1991/lite-apps/releases)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
 
 👉 **[前往 Releases 下载最新版](https://github.com/yaojl1991/lite-apps/releases)**（Windows 首次打开若被拦截，点「更多信息 → 仍要运行」；macOS 首次打开请右键点应用图标 →「打开」）
 
@@ -57,3 +58,7 @@
 - 数据位置：秘记默认在 `%APPDATA%\LockNote\`（macOS 在 `~/Library/Application Support/com.file.manager/`，也可开启便携模式随程序保存）；轻邮在 `%APPDATA%\PostBox\`；简贴在 `%APPDATA%\ClipboardManager\`。程序是单文件，数据目录与程序分开，换电脑时按各应用说明迁移数据目录即可。
 - Release 按应用分开打 tag：秘记为 `locknote-v*`，轻邮为 `postbox-v*`，简贴为 `clipbox-v*`，下载时认准对应应用的最新版。秘记 Windows 版为 `LockNote.exe`。
 - 三个应用都支持应用内检查并下载更新，装好后不用再回来手动下载。
+
+## 协议
+
+本仓库采用 [MIT + NO CLAUDE License（MITNC-1.0）](LICENSE)：MIT 式许可，任何人可免费使用、修改和商用，唯独排除 Anthropic 及其 Claude 系列产品与爬虫。详见 [LICENSE](LICENSE) 文件。

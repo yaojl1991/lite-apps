@@ -641,10 +641,11 @@ function openCompose(prefill) {
     $('composeTitle').textContent = t('composeTitle');
     $('cTo').value = ''; $('cCc').value = ''; $('cSubject').value = ''; $('cBody').value = '';
   }
+  syncCustomSelect($('cFrom'));
   overlay.classList.add('open');
   setTimeout(() => $(prefill && prefill.to ? 'cBody' : 'cTo').focus(), 60);
 }
-function closeCompose() { overlay.classList.remove('open'); }
+function closeCompose() { closeCustomSelectMenus(); overlay.classList.remove('open'); }
 
 /* ---------- 账号管理：列表 / 编辑 / 添加都在同一个弹窗里 ---------- */
 const manageOverlay = $('manageOverlay');
@@ -694,7 +695,7 @@ function renderManageEdit(id) {
         '<input id="editCode" type="password" aria-label="' + esc(t('authCodeLabel')) + '" placeholder="' + esc(t('authCodeKeepPlaceholder')) + '" autocomplete="off"></label>' +
       (a.authType === 'oauth2'
         ? '<div id="editOauthRow">' +
-          '<label class="form-field"><span>OAuth Client ID</span><input id="editOauthId" type="text" value="' + esc(a.oauthClientId || (a.provider === 'gmail' ? BUILTIN_GOOGLE_OAUTH.clientId : '')) + '" autocomplete="off"></label>' +
+          '<label class="form-field"><span>OAuth Client ID</span><input id="editOauthId" type="text" value="' + esc((a.oauth && a.oauth.clientId) || a.oauthClientId || (a.provider === 'gmail' ? BUILTIN_GOOGLE_OAUTH.clientId : '')) + '" autocomplete="off"></label>' +
           '<label class="form-field"><span>OAuth Client Secret</span><input id="editOauthSecret" type="password" placeholder="' + esc(t('oauthSecretKeepPlaceholder')) + '" autocomplete="off"></label>' +
           '<button class="btn" type="button" id="editReauthBtn" style="margin:4px 0 10px">' + t('reauthBrowserBtn') + '</button> ' +
           '<span class="form-hint" id="editReauthStatus" style="display:inline"></span>' +
@@ -714,7 +715,8 @@ function renderManageEdit(id) {
     const clientId = $('editOauthId').value.trim();
     let clientSecret = $('editOauthSecret').value.trim();
     // 旧账号缺少 Client ID 时，只为内置 Client ID 补同一套内置凭据。
-    if (a.provider === 'gmail' && !a.oauthClientId && clientId === BUILTIN_GOOGLE_OAUTH.clientId && !clientSecret) {
+    const savedOauthId = (a.oauth && a.oauth.clientId) || a.oauthClientId || '';
+    if (a.provider === 'gmail' && !savedOauthId && clientId === BUILTIN_GOOGLE_OAUTH.clientId && !clientSecret) {
       clientSecret = BUILTIN_GOOGLE_OAUTH.clientSecret;
     }
     if (!clientId || isMixedOAuthPair(clientId, clientSecret)) { err.textContent = t('oauthPairMismatch'); return; }
@@ -792,6 +794,7 @@ function toggleAddAuthRows() {
 
 // 自定义 Client ID 不能搭配应用预填的内置密钥。
 function isMixedOAuthPair(clientId, clientSecret) {
+  if (!BUILTIN_GOOGLE_OAUTH.clientId && !BUILTIN_GOOGLE_OAUTH.clientSecret) return false;
   return clientId !== BUILTIN_GOOGLE_OAUTH.clientId && clientSecret === BUILTIN_GOOGLE_OAUTH.clientSecret;
 }
 function renderManageAdd() {
@@ -1341,7 +1344,7 @@ $('composeForm').addEventListener('submit', async (e) => {
       });
       $('composeMsg').textContent = t('sentMsg');
       setTimeout(closeCompose, 600);
-      await loadList({ refresh: currentView.type === 'sent' });
+      await loadList({ refresh: currentView.type === 'sent' || (currentView.type === 'account' && currentFolderKey === 'Sent') });
     });
   } catch (ex) { $('composeMsg').textContent = t('sendFailed', { error: ex.message || ex }); }
 });
@@ -1443,7 +1446,7 @@ $('manageBody').addEventListener('submit', async (e) => {
     if (a.authType === 'oauth2') {
       const clientId = $('editOauthId').value.trim();
       const clientSecret = $('editOauthSecret').value.trim();
-      const originalId = a.oauthClientId || (a.provider === 'gmail' ? BUILTIN_GOOGLE_OAUTH.clientId : '');
+      const originalId = (a.oauth && a.oauth.clientId) || a.oauthClientId || (a.provider === 'gmail' ? BUILTIN_GOOGLE_OAUTH.clientId : '');
       if (pendingOAuth) {
         if (clientId !== pendingOAuth.clientId || (clientSecret && clientSecret !== pendingOAuth.clientSecret)) {
           err.textContent = t('oauthChangedReauth');
@@ -1455,12 +1458,20 @@ $('manageBody').addEventListener('submit', async (e) => {
         return;
       }
     }
-    await api.updateAccount(id, patch);
-    pendingOAuth = null;
-    await refreshAccounts();
-    await loadList();
-    renderManageList();
-    toast(t('accountSavedToast', { name }));
+    const submitBtn = e.target.querySelector('button[type="submit"]');
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      await withLoading(t('processing'), async () => {
+        await api.updateAccount(id, patch);
+        pendingOAuth = null;
+        await refreshAccounts();
+        await loadList();
+        renderManageList();
+      });
+      toast(t('accountSavedToast', { name }));
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   } catch (ex) { err.textContent = t('saveFailed', { error: ex.message || ex }); }
 });
 function closeCloseModal() { const el = $('closeOverlay'); if (el) el.classList.remove('open'); }
@@ -1559,6 +1570,7 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.ui-select') && !e.target.closest('.ui-select-menu')) closeCustomSelectMenus();
 });
 window.addEventListener('resize', () => closeCustomSelectMenus());
+enhanceSelect($('cFrom'));
 enhanceSelect($('syncGlobalInterval'));
 enhanceSelect($('syncCloseAction'));
 async function openSyncSettingsModal() {

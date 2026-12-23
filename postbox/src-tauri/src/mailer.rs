@@ -38,7 +38,11 @@ fn add_recipients(
     raw: &str,
     is_cc: bool,
 ) -> Result<lettre::message::MessageBuilder, String> {
-    for part in raw.split(',').map(|s| s.trim()).filter(|s| !s.is_empty()) {
+    for part in raw
+        .split([',', ';', '，', '；', '\n', '\r'])
+        .map(|s| s.trim())
+        .filter(|s| !s.is_empty())
+    {
         let mb: Mailbox = part
             .parse()
             .map_err(|_| format!("收件人地址格式不正确: {part}"))?;

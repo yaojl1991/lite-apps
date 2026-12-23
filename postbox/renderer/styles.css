@@ -351,6 +351,10 @@ html.is-dark .win-btn.win-theme{ color:#f59e0b; }
 html.is-dark .ui-select-option.active{ background:rgba(59,130,246,.16); color:#60a5fa; }
 .ui-select-dot{ width:7px; height:7px; border-radius:999px; background:currentColor; opacity:0; flex-shrink:0; }
 .ui-select-option.active .ui-select-dot{ opacity:1; }
+.field .ui-select{ flex:1; min-width:0; width:auto; }
+.field .ui-select-trigger{ border:0; background:none; padding:9px 0; min-height:40px; border-radius:0; box-shadow:none; }
+.field .ui-select-trigger:hover:not(:disabled){ background:none; }
+.field .ui-select-trigger:focus-visible,.field .ui-select.open .ui-select-trigger{ border:0; box-shadow:none; }
 .imap-grid{ display:grid; grid-template-columns:2fr 1fr; gap:10px; }
 .form-error{ color:var(--danger); font-weight:600; font-size:14px; min-height:21px; margin:12px 0 0; }
 .form-hint{ color:var(--muted); font-size:13px; line-height:1.6; margin:2px 0 0; }

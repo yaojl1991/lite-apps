@@ -814,7 +814,13 @@ async fn accounts_update(
     }
 
     if need_reconnect || poll_changed {
-        let _ = start_account_internal(&state, &app, &id).await;
+        let st = state.inner.clone();
+        let ap = app.clone();
+        let aid = id.clone();
+        tauri::async_runtime::spawn(async move {
+            let s = AppState { inner: st };
+            let _ = start_account_internal(&s, &ap, &aid).await;
+        });
     }
     Ok(pub_val)
 }
@@ -1275,13 +1281,18 @@ async fn mail_send(
             g.store.save_accounts(&snap);
         }
     }
-    // Gmail / QQ / 网易 SMTP 服务器发信后会自动保存到「已发送」，仅自定义邮箱需要手动 APPEND，避免重复两份
-    if !matches!(account.provider.as_str(), "gmail" | "qq" | "netease") {
+    // Gmail / QQ / 163 / 126 等主流邮箱 SMTP 发信后服务器会自动保存到「已发送」，仅自定义邮箱（custom）手动 APPEND，避免重复两份
+    if account.provider == "custom" {
         let _ = with_account_session(&state, &app, &account_id, |session, acct| {
             let raw = raw_bytes.clone();
             Box::pin(async move { append_sent_message(session, &acct.provider, &raw).await })
         })
         .await;
+    }
+    // 清除该账号「已发送」缓存，确保切换到「已发送」时能立即拉取刚发出的邮件
+    {
+        let mut g = state.inner.lock().await;
+        g.cache.remove(&(account_id.clone(), "Sent".into()));
     }
     Ok(result)
 }
